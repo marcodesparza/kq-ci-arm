@@ -1,4 +1,9 @@
-FROM debian:bookworm-slim
+ARG python_version=3.13
+
+# python:3.13-slim-bookworm gives us Python 3.13 (Odoo 20 requires >= 3.12)
+# on Debian bookworm, which still ships wkhtmltopdf and chromium for arm64
+# (wkhtmltopdf was removed from Debian trixie).
+FROM python:${python_version}-slim-bookworm
 ENV LANG=C.UTF-8
 USER root
 
@@ -44,15 +49,15 @@ RUN npm install -g rtlcss less@3.0.4 less-plugin-clean-css
 RUN apt-get update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -qq postgresql-client
 
-ARG python_version=3.11
+ARG python_version=3.13
 
 # Install build dependencies for python libs commonly used by Odoo and OCA
+# (Python $python_version itself comes from the base image, headers and venv
+# included; bookworm apt has no python3.13 packages)
 RUN apt-get update -qq \
     && DEBIAN_FRONTEND=noninteractive apt-get install -qq --no-install-recommends \
        build-essential \
-       python${python_version}-dev \
-       python${python_version}-venv \
-       # we need python 3 for our helper scripts
+       # we need distro python 3 for our helper scripts (/usr/bin/python3)
        python3 \
        python3-venv \
        # for psycopg
@@ -103,7 +108,7 @@ RUN python$python_version -m venv /opt/odoo-venv \
     && /opt/odoo-venv/bin/pip list
 ENV PATH=/opt/odoo-venv/bin:$PATH
 
-ARG odoo_version=19.0
+ARG odoo_version=20.0
 
 # Install Odoo requirements (use ADD for correct layer caching).
 # We use requirements from OCB for easier maintenance of older versions.

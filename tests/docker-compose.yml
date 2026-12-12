@@ -5,12 +5,12 @@
 # Uso con docker: mismo par de comandos con `docker compose`.
 services:
   test:
-    image: ghcr.io/marcodesparza/oca-ci-arm:py3.11-odoo19.0
+    image: ghcr.io/marcodesparza/oca-ci-arm:py3.13-odoo20.0
     build:
       context: ..
       args:
-        python_version: "3.11"
-        odoo_version: "19.0"
+        python_version: "3.13"
+        odoo_version: "20.0"
         odoo_org_repo: "odoo/odoo"
     volumes:
       - ..:/mnt/oca-ci-arm

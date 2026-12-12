@@ -10,14 +10,14 @@ with **Podman** (Docker also works).
 
 Differences with upstream OCA/oca-ci:
 
-- Base image is `debian:bookworm-slim` (arm64 native) instead of Ubuntu.
+- Base image is `python:3.13-slim-bookworm` (arm64 native) instead of Ubuntu; it provides Python 3.13 on Debian bookworm, which still ships wkhtmltopdf and chromium for arm64 (wkhtmltopdf was removed from trixie).
 - `wkhtmltopdf` comes from the Debian package (official wkhtmltox `.deb`
   builds are x86_64-only). Caveat: Debian's build has no patched Qt, so HTML
   headers/footers in reports are not supported.
 - `chromium` (Debian package) replaces Chrome for Testing, which has no
   official linux-arm64 build. A `google-chrome` symlink is provided for
   compatibility.
-- No deadsnakes PPA (x86-only); the system Python 3.11 of bookworm is used.
+- No deadsnakes PPA (x86-only); Python 3.13 comes from the base image (Odoo 20 requires Python >= 3.12).
 - Legacy Python / Odoo ≤ 15 support was dropped.
 
 These images provide the following guarantees:
@@ -35,7 +35,7 @@ These images provide the following guarantees:
 
 Environment variables:
 
-- `ODOO_VERSION` (17.0, 18.0, 19.0)
+- `ODOO_VERSION` (20.0)
 - `ODOO_RC`
 - `PGHOST=postgres`
 - `PGUSER=odoo`
@@ -73,7 +73,7 @@ Available commands:
 With the helper script (podman by default, docker via `OCI_RUNTIME=docker`):
 
 ```console
-./build.sh                          # odoo 19.0, python 3.11
+./build.sh                          # odoo 20.0, python 3.13
 ODOO_VERSION=18.0 ./build.sh        # another modern Odoo
 OCI_RUNTIME=docker ./build.sh       # force docker
 ```
@@ -81,13 +81,13 @@ OCI_RUNTIME=docker ./build.sh       # force docker
 Or directly:
 
 ```console
-podman build --build-arg python_version=3.11 --build-arg odoo_version=19.0 -t oca-ci-arm .
+podman build --build-arg python_version=3.13 --build-arg odoo_version=20.0 -t oca-ci-arm .
 ```
 
 Build args:
 
-- python_version (default: 3.11)
-- odoo_version (default: 19.0)
+- python_version (default: 3.13)
+- odoo_version (default: 20.0)
 - odoo_org_repo (default: odoo/odoo)
 
 ## Tests
@@ -117,14 +117,14 @@ the `PATH` for easier dev/test iteration.
 every push to `master` and every pull request, using the native arm64 GitHub
 runner (`ubuntu-24.04-arm`, free for public repos). On pushes to `master`,
 after the tests pass, the image is published to
-`ghcr.io/<owner>/oca-ci-arm:py3.11-odoo19.0` (and `:latest`).
+`ghcr.io/<owner>/oca-ci-arm:py3.13-odoo20.0` (and `:latest`).
 
 ### Using the published image in other projects
 
 Pull it directly instead of building:
 
 ```console
-podman pull ghcr.io/<owner>/oca-ci-arm:py3.11-odoo19.0
+podman pull ghcr.io/<owner>/oca-ci-arm:py3.13-odoo20.0
 ```
 
 and reference that image in your CI (e.g. `container:` in GitHub Actions, or
