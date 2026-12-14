@@ -35,7 +35,7 @@ These images provide the following guarantees:
 
 Environment variables:
 
-- `ODOO_VERSION` (17.0, 18.0, 19.0)
+- `ODOO_VERSION` (18.0)
 - `ODOO_RC`
 - `PGHOST=postgres`
 - `PGUSER=odoo`
@@ -73,7 +73,7 @@ Available commands:
 With the helper script (podman by default, docker via `OCI_RUNTIME=docker`):
 
 ```console
-./build.sh                          # odoo 19.0, python 3.11
+./build.sh                          # odoo 18.0, python 3.11
 ODOO_VERSION=18.0 ./build.sh        # another modern Odoo
 OCI_RUNTIME=docker ./build.sh       # force docker
 ```
@@ -81,13 +81,13 @@ OCI_RUNTIME=docker ./build.sh       # force docker
 Or directly:
 
 ```console
-podman build --build-arg python_version=3.11 --build-arg odoo_version=19.0 -t oca-ci-arm .
+podman build --build-arg python_version=3.11 --build-arg odoo_version=18.0 -t oca-ci-arm .
 ```
 
 Build args:
 
 - python_version (default: 3.11)
-- odoo_version (default: 19.0)
+- odoo_version (default: 18.0)
 - odoo_org_repo (default: odoo/odoo)
 
 ## Tests
@@ -117,14 +117,14 @@ the `PATH` for easier dev/test iteration.
 every push to `master` and every pull request, using the native arm64 GitHub
 runner (`ubuntu-24.04-arm`, free for public repos). On pushes to `master`,
 after the tests pass, the image is published to
-`ghcr.io/<owner>/oca-ci-arm:py3.11-odoo19.0` (and `:latest`).
+`ghcr.io/<owner>/oca-ci-arm:py3.11-odoo18.0` (and `:latest`).
 
 ### Using the published image in other projects
 
 Pull it directly instead of building:
 
 ```console
-podman pull ghcr.io/<owner>/oca-ci-arm:py3.11-odoo19.0
+podman pull ghcr.io/<owner>/oca-ci-arm:py3.11-odoo18.0
 ```
 
 and reference that image in your CI (e.g. `container:` in GitHub Actions, or
