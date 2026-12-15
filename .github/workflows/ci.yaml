@@ -21,11 +21,11 @@ jobs:
     # vuelve privado, cambiar a ubuntu-latest + docker/setup-qemu-action@v3.
     runs-on: ubuntu-24.04-arm
     env:
-      python_version: "3.11"
-      odoo_version: "19.0"
+      python_version: "3.10"
+      odoo_version: "17.0"
       odoo_org_repo: "odoo/odoo"
       image_name: ghcr.io/${{ github.repository_owner }}/oca-ci-arm
-      image_tag: py3.11-odoo19.0
+      image_tag: py3.10-odoo17.0
     services:
       postgres:
         image: postgres:16
